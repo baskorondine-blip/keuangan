@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Keuangan Pribadi</title>
+  <meta name="description" content="Catat pemasukan dan pengeluaran langsung ke Google Sheets">
+  <meta name="theme-color" content="#ffffff">
+
+  <!-- PWA: Android & desktop -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+
+  <!-- PWA: iPhone -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Keuangan">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="format-detection" content="telephone=no">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Splash saat aplikasi dimuat -->
+  <div id="splash" class="splash">
+    <div class="splash-logo"><img src="icons/icon-192.png" alt=""></div>
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Layar login -->
+  <section id="login" class="login hidden" aria-label="Masuk">
+    <div class="login-blob b1"></div><div class="login-blob b2"></div>
+    <div class="login-card glass">
+      <img class="login-logo" src="icons/icon-192.png" alt="">
+      <h1>Keuangan Pribadi</h1>
+      <p class="muted">Catat pemasukan dan pengeluaran dalam hitungan detik, langsung tersimpan ke Google Sheets milikmu.</p>
+      <div id="gsi-button" class="gsi-wrap"></div>
+      <p id="login-error" class="login-error" role="alert"></p>
+      <button id="btn-key-toggle" class="link-btn" type="button">Masuk dengan kunci akses</button>
+      <form id="key-form" class="key-form hidden" autocomplete="off">
+        <input id="key-input" class="input" type="password" placeholder="Tempel kunci akses (KP-...)" autocapitalize="characters" spellcheck="false">
+        <button class="btn btn-primary btn-block" type="submit">Masuk</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Aplikasi utama -->
+  <div id="app" class="app hidden">
+    <header class="topbar">
+      <div>
+        <p class="topbar-sub" id="greet-sub">Halo</p>
+        <h1 class="topbar-title" id="page-title">Beranda</h1>
+      </div>
+      <div class="topbar-actions">
+        <span id="sync-badge" class="sync-badge hidden" title="Menunggu sinkron"></span>
+        <button id="btn-refresh" class="icon-btn" type="button" aria-label="Muat ulang data"></button>
+      </div>
+    </header>
+
+    <main id="pages">
+      <section class="page" data-page="home"></section>
+      <section class="page" data-page="history" hidden></section>
+      <section class="page" data-page="stats" hidden></section>
+      <section class="page" data-page="account" hidden></section>
+    </main>
+
+    <nav class="bottom-nav glass" aria-label="Navigasi utama">
+      <button class="nav-btn active" data-nav="home" type="button"><span class="nav-ico" data-icon="home"></span><span>Beranda</span></button>
+      <button class="nav-btn" data-nav="history" type="button"><span class="nav-ico" data-icon="list"></span><span>Riwayat</span></button>
+      <button class="fab" id="fab" type="button" aria-label="Tambah transaksi"><span data-icon="plus"></span></button>
+      <button class="nav-btn" data-nav="stats" type="button"><span class="nav-ico" data-icon="chart"></span><span>Statistik</span></button>
+      <button class="nav-btn" data-nav="account" type="button"><span class="nav-ico" data-icon="user"></span><span>Akun</span></button>
+    </nav>
+  </div>
+
+  <!-- Lapisan modal (bottom sheet, dialog) -->
+  <div id="overlay" class="overlay" hidden></div>
+  <div id="sheet" class="sheet" role="dialog" aria-modal="true" hidden></div>
+  <div id="dialog" class="dialog" role="alertdialog" aria-modal="true" hidden></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <!-- Input file tersembunyi untuk struk -->
+  <input id="file-camera" type="file" accept="image/*" capture="environment" hidden>
+  <input id="file-gallery" type="file" accept="image/*" hidden>
+
+  <script src="config.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="app.js"></script>
+</body>
+</html>
